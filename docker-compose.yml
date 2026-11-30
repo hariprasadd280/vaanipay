@@ -1,0 +1,17 @@
+services:
+  vaani-pay:
+    build: .
+    image: vaani-pay:latest
+    container_name: vaani-pay
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. The app starts with no .env file and no API keys.
+      PORT: 3000
+      HIGH_AMOUNT_THRESHOLD: ${HIGH_AMOUNT_THRESHOLD:-2000}
+      DAILY_LIMIT: ${DAILY_LIMIT:-10000}
+      STARTING_BALANCE: ${STARTING_BALANCE:-12450}
+      REPEAT_WINDOW_MINUTES: ${REPEAT_WINDOW_MINUTES:-10}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      LATE_NIGHT_CHECK: ${LATE_NIGHT_CHECK:-true}
+    restart: unless-stopped
